@@ -1,0 +1,407 @@
+# VideoMeet - Платформа для видеоконференций
+
+Современная платформа для видеоконференций с WebRTC, построенная на React, TypeScript и Bun.
+
+![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+
+## 🎯 Особенности
+
+- 🎥 **HD Видео/Аудио** - качественные peer-to-peer соединения через WebRTC
+- 👥 **Два режима просмотра** - Spotlight (как в Zoom) и Grid
+- 💬 **Чат в реальном времени** - мгновенные сообщения с поддержкой ответов
+- 🖥️ **Демонстрация экрана** - делитесь экраном с участниками
+- 🔄 **Автопереподключение** - восстановление после обновления страницы
+- 🎨 **Современный UI** - красивый интерфейс с темной темой
+- 🔐 **Безопасность** - JWT аутентификация и защищенные комнаты
+- 🚀 **Высокая производительность** - использование Bun для быстрой разработки
+
+
+
+## 📸 Скриншоты
+
+### Главная страница
+<!-- Вставьте сюда скриншот главной страницы -->
+![Главная страница](./screenshots/home.png)
+*Главная страница с возможностью создать или присоединиться к комнате*
+
+---
+
+### Регистрация
+<!-- Вставьте сюда скриншот страницы регистрации -->
+![Регистрация](./screenshots/register.png)
+*Форма регистрации нового пользователя*
+
+---
+
+### Авторизация
+<!-- Вставьте сюда скриншот страницы авторизации -->
+![Авторизация](./screenshots/login.png)
+*Форма входа для зарегистрированных пользователей*
+
+---
+
+### Гостевой вход
+<!-- Вставьте сюда скриншот гостевого входа -->
+![Гостевой вход](./screenshots/guest.png)
+*Возможность присоединиться к комнате как гость без регистрации*
+
+---
+
+### Лобби комнаты
+<!-- Вставьте сюда скриншот лобби -->
+![Лобби](./screenshots/lobby.png)
+*Настройка микрофона и камеры перед входом в комнату*
+
+---
+
+### Комната - Spotlight Mode (как в Zoom)
+<!-- Вставьте сюда скриншот spotlight режима -->
+![Spotlight Mode](./screenshots/room-spotlight.png)
+*Главное видео на весь экран с превью остальных участников внизу. Клик по превью переключает главное видео*
+
+---
+
+### Комната - Grid Mode
+<!-- Вставьте сюда скриншот grid режима -->
+![Grid Mode](./screenshots/room-grid.png)
+*Все участники в равной сетке с автоматической адаптацией под количество участников (1-16)*
+
+---
+
+### Чат в комнате
+<!-- Вставьте сюда скриншот чата -->
+![Чат](./screenshots/room-chat.png)
+*Чат в реальном времени с поддержкой ответов на сообщения*
+
+
+---
+
+### Демонстрация экрана
+<!-- Вставьте сюда скриншот демонстрации экрана -->
+![Демонстрация экрана](./screenshots/room-screenshare.png)
+*Функция демонстрации экрана для всех участников*
+
+---
+
+### Настройки устройств
+<!-- Вставьте сюда скриншот настроек устройств -->
+![Настройки устройств](./screenshots/device-settings.png)
+*Выбор микрофона, камеры и динамиков, предпросмотр видео*
+
+---
+
+### Боковая панель участников
+<!-- Вставьте сюда скриншот панели участников -->
+![Участники](./screenshots/room-participants.png)
+*Список участников с возможностью управления (для хоста)*
+
+
+## 🏗️ Архитектура
+
+```
+video-service/
+├── client/          # React + TypeScript фронтенд
+│   ├── src/
+│   │   ├── components/  # UI компоненты
+│   │   ├── hooks/       # Custom hooks (WebRTC, Socket, Media)
+│   │   ├── pages/       # Страницы приложения
+│   │   ├── services/    # API и Socket сервисы
+│   │   ├── store/       # Zustand state management
+│   │   └── types/       # TypeScript типы
+│   └── package.json
+│
+├── server/          # Bun + Express бэкенд
+│   ├── src/
+│   │   ├── modules/     # Модули API (auth, rooms, users, chat)
+│   │   ├── socket/      # Socket.io handlers
+│   │   ├── config/      # Конфигурация
+│   │   ├── database/    # Prisma setup
+│   │   └── utils/       # Утилиты
+│   └── package.json
+│
+└── docker-compose.yaml  # PostgreSQL + Redis
+```
+
+## 🚀 Быстрый старт
+
+### Предварительные требования
+
+- **Bun** >= 1.2.21 или **Node.js** >= 20
+- **PostgreSQL** >= 14
+- **Redis** >= 7
+- **Git**
+
+### 1. Клонирование репозитория
+
+```bash
+git clone <repository-url>
+cd video-service
+```
+
+### 2. Запуск базы данных через Docker
+
+```bash
+docker-compose up -d
+```
+
+Это запустит PostgreSQL и Redis.
+
+### 3. Настройка сервера
+
+```bash
+cd server
+
+# Установка зависимостей
+bun install
+
+# Копирование .env
+cp .env.example .env
+# Отредактируйте .env с вашими настройками
+
+# Генерация Prisma Client
+bun run prisma:generate
+
+# Применение миграций
+bun run prisma:migrate
+
+# Заполнение тестовыми данными (опционально)
+bun run prisma:seed
+
+# Запуск сервера
+bun run dev
+```
+
+Сервер запустится на `http://localhost:3000`
+
+### 4. Настройка клиента
+
+```bash
+cd ../client
+
+# Установка зависимостей
+bun install
+
+# Создание .env
+cat > .env << EOF
+VITE_API_URL=http://localhost:3000
+VITE_SOCKET_URL=http://localhost:3000
+EOF
+
+# Запуск приложения
+bun run dev
+```
+
+Клиент запустится на `http://localhost:5173`
+
+### 5. Готово! 🎉
+
+Откройте `http://localhost:5173` в браузере и начните использовать VideoMeet.
+
+## 📖 Документация
+
+- **[🚀 DEPLOYMENT.md](./DEPLOYMENT.md)** - **Полная документация по деплою (Vercel, Render, Docker)**
+- **[⚡ QUICK-DEPLOY.md](./QUICK-DEPLOY.md)** - **Быстрый старт деплоя**
+- [Серверная часть](./server/README.md) - детали API и Socket.io
+- [Клиентская часть](./client/README.md) - компоненты и hooks
+
+## 🎮 Как использовать
+
+### Создание комнаты
+
+1. Зарегистрируйтесь или войдите в систему
+2. Нажмите "Создать комнату"
+3. Настройте параметры (название, пароль опционально)
+4. Скопируйте ссылку для приглашения
+
+### Присоединение к комнате
+
+1. Перейдите по ссылке приглашения или введите код комнаты
+2. В лобби настройте микрофон и камеру
+3. Нажмите "Присоединиться"
+
+### Во время звонка
+
+- **Управление медиа:**
+  - 🎤 Включить/выключить микрофон
+  - 📹 Включить/выключить камеру
+  - 🖥️ Демонстрация экрана
+
+- **Переключение режимов:**
+  - 📋 Grid View - сетка всех участников
+  - 👥 Spotlight View - главное видео + превью
+
+- **Чат:**
+  - Отправка сообщений
+  - Ответы на сообщения
+  - История чата
+
+- **Функции хоста:**
+  - Удаление участников
+
+## 🔧 Технологии
+
+### Frontend
+- React 18 + TypeScript
+- Vite - сборщик
+- TailwindCSS - стилизация
+- Zustand - state management
+- Socket.io Client - WebSocket
+- WebRTC API
+
+### Backend
+- Bun/Node.js + TypeScript
+- Express - веб-фреймворк
+- Socket.io - real-time communication
+- Prisma ORM - работа с БД
+- PostgreSQL - база данных
+- Redis - управление состоянием комнат
+- Passport JWT - аутентификация
+- Argon2 - хеширование паролей
+
+
+## 🔐 Переменные окружения
+
+### Server (.env)
+
+```env
+# Database
+DATABASE_URL="postgresql://user:password@localhost:5432/videomeet"
+
+# Redis
+REDIS_URL="redis://localhost:6379"
+
+# JWT
+JWT_SECRET="your-secret-key"
+JWT_REFRESH_SECRET="your-refresh-secret"
+
+# Server
+PORT=3000
+CLIENT_URL="http://localhost:5173"
+
+# TURN Server (опционально)
+TURN_URL="turn:your-turn-server.com"
+TURN_USERNAME="username"
+TURN_CREDENTIAL="credential"
+```
+
+### Client (.env)
+
+```env
+VITE_API_URL=http://localhost:3000
+VITE_SOCKET_URL=http://localhost:3000
+```
+
+## 🐳 Docker
+
+### Локальный запуск всех сервисов
+
+```bash
+# Создайте .env файл в корне проекта
+cp .env.example .env
+
+# Запуск всех сервисов (Frontend + Backend + PostgreSQL + Redis)
+docker-compose up -d
+
+# Остановка
+docker-compose down
+
+# Просмотр логов
+docker-compose logs -f
+
+# Пересборка образов
+docker-compose build --no-cache
+```
+
+После запуска:
+- **Frontend**: http://localhost
+- **Backend API**: http://localhost:3000
+- **API Docs**: http://localhost:3000/api-docs
+- **PostgreSQL**: localhost:5433
+- **Redis**: localhost:6378
+
+### Деплой с Docker
+
+📖 **Подробные инструкции по деплою с Docker в [DEPLOYMENT.md](./DEPLOYMENT.md)**
+
+## 🌐 Деплой в продакшен
+
+### Быстрый деплой на Vercel + Render
+
+1. **Frontend на Vercel:**
+   ```bash
+   # Подключите GitHub репозиторий к Vercel
+   # Root Directory: client
+   # Framework: Vite
+   ```
+
+2. **Backend на Render:**
+   ```bash
+   # Создайте PostgreSQL и Redis на Render
+   # Создайте Web Service с Docker
+   # Root Directory: server
+   ```
+
+3. **Настройте переменные окружения** (детали в [QUICK-DEPLOY.md](./QUICK-DEPLOY.md))
+
+### Полная документация
+
+
+
+## 📝 Скрипты
+
+### Сервер
+
+```bash
+bun run dev              # Запуск в dev режиме
+bun run start            # Запуск в production
+bun run prisma:generate  # Генерация Prisma Client
+bun run prisma:migrate   # Применение миграций
+bun run prisma:seed      # Заполнение тестовыми данными
+bun run prisma:studio    # Prisma Studio
+```
+
+### Клиент
+
+```bash
+bun run dev      # Запуск dev сервера
+bun run build    # Сборка для production
+bun run preview  # Предпросмотр production сборки
+bun run lint     # Проверка кода
+```
+
+## 🤝 Вклад в проект
+
+Мы приветствуем вклад в развитие проекта!
+
+1. Fork репозитория
+2. Создайте feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit изменений (`git commit -m 'Add amazing feature'`)
+4. Push в branch (`git push origin feature/amazing-feature`)
+5. Откройте Pull Request
+
+## 📄 Лицензия
+
+Этот проект распространяется под лицензией MIT. См. файл [LICENSE](LICENSE) для подробностей.
+
+## 👥 Авторы
+
+- Разработчик - [@artyom-develop](https://github.com/artyom-develop)
+
+## 🙏 Благодарности
+
+- WebRTC за технологию peer-to-peer соединений
+- Socket.io за real-time коммуникацию
+- Prisma за удобную работу с базой данных
+- Tailwind CSS за отличный CSS фреймворк
+- Zoom за вдохновение UI/UX
+
+## 📞 Поддержка
+
+Если у вас возникли вопросы или проблемы:
+
+- Создайте [Issue](https://github.com/your-repo/issues)
+- Напишите в [Discussions](https://github.com/your-repo/discussions)
+
+---
+
